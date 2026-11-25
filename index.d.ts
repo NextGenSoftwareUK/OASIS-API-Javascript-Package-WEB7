@@ -37,6 +37,8 @@ export declare class Web7Client {
   readonly tokenStore: TokenStore;
   readonly collectiveConsciousness: CollectiveConsciousnessModule;
   readonly symbiosis: SymbiosisModule;
+  /** GET /health - liveness check; no token needed. */
+  health(): Promise<OASISResponse>;
   setBaseUrl(baseUrl: string): void;
   setToken(jwtToken: string, sessionExtras?: Partial<OASISSession>): void;
 }

@@ -26,6 +26,14 @@ class Web7Client {
     attachGeneratedModules(this, this.http);
   }
 
+  /**
+   * GET /health - liveness of the WEB7 API. No token needed.
+   * Resolves to { isError: false, result: { status: 'healthy' } } when it is up.
+   */
+  health() {
+    return this.http.get('health', { auth: false });
+  }
+
   setBaseUrl(baseUrl) {
     this.http.setBaseUrl(baseUrl);
   }
